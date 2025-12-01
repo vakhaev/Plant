@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="mali.css">
+    <title>Plant-2</title>
+
+    <link rel="icon" type="image/svg+xml" href="images/icon-1.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/icon-1.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/icon-1.png">
+    <link rel="shortcut icon" href="images/icon-1.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/icon-1.png">
+    <meta name="theme-color" content="#ffffff">
+
+</head>
+
+<body>
+    <header class="header">
+        <div class="header__top">
+            <div class="header__image">
+                <img class="header__image" src="images/PlaintSPb.com.svg" alt="logo">
+            </div>
+
+            <!-- Десктопная навигация -->
+            <div class="header__nav">
+                <a class="header__links" href="index.html">Каталог</a>
+                <a class="header__links" href="mali.html">Главная</a>
+                <a class="header__links" href="#">Акции</a>
+                <a class="header__links" href="#">Личный кабинет</a>
+
+                <!-- ---------------------------------ТУТ НАЧИНАЕТСЯ КОД КОРЗИНЫ------------------------------ -->
+
+                <button id="openCartBtn" class="cart-btn">
+                    <img src="images/корзина.jpg" alt="Корзина" class="img1">
+                    <span class="cart-count">0</span>
+                </button>
+
+                <!-- ----Модальное окно корзины---- -->
+
+                <div id="cartModal" class="modal">
+                    <div class="modal-content">
+                        <span class="close" id="closeModal">&times;</span>
+                        <h2>Ваша корзина</h2>
+
+                        <div id="cartItems">
+                            <div class="cart-empty">Корзина пуста</div>
+                        </div>
+
+                        <div class="cart-total" style="display: none;">
+                            Итого: <span id="totalAmount">0</span> ₽
+                        </div>
+
+                        <div class="cart-actions">
+                            <button id="closeBtn">Закрыть</button>
+                            <button onclick="clearCart()" class="clear-cart-btn"
+                                style="display: none; background: #8e0909; color: white; border: none; padding: 10px 15px; border-radius: 4px; cursor: pointer;">Очистить
+                                корзину</button>
+                            <button onclick="checkout()" class="checkout-btn"
+                                style="display: none; background: #007a1f; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer;">Оформить
+                                заказ</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- ПРОДОЛЖЕНИЕ КОДА КОРЗИНЫ СЛЕДУЕТ -->
+            </div>
+
+            <!-- Контейнер для бургера и корзины -->
+            <div class="header__actions">
+                <!-- Бургер-меню -->
+                <div class="burger-container">
+                    <div class="burger-menu">
+                        <button class="burger-btn" id="burgerBtn">
+                            <span class="burger-line"></span>
+                            <span class="burger-line"></span>
+                            <span class="burger-line"></span>
+                        </button>
+
+                        <div class="dropdown-menu" id="dropdownMenu">
+                            <nav class="mobile-nav">
+                                <ul>
+                                    <li><a href="index.html">Каталог</a></li>
+                                    <li><a href="mali.html">Главная</a></li>
+                                    <li><a href="#">Акции</a></li>
+                                    <li><a href="#">Личный кабинет</a></li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="header__fon">
+            <h1 class="header__big">Цветы для вашего дома</h1>
+            <pre class="header__text">
+Растения в капшо станут красивым и 
+модным дополнением для вашей 
+квартиры или офиса</pre>
+            <a href="index.html" class="header__link">Перейти в каталог</a>
+        </div>
+    </header>
+
+    <!--БЛОК СПЕЦИАЛЬНЫЕ ПРЕДЛОЖЕНИЯ, анжела, че за смайлики-->
+
+    <section class="center">
+        <h2 class="header__special">Специальные предложения</h2>
+        <div class="homeplant"></div>
+    </section>
+    <script>
+        const plants = [
+            {
+                img: "images/cart1.png",
+                name: "Фикусы",
+                text: "Эффектные украшения интерьера"
+            },
+            {
+                img: "images/cart2.png",
+                name: "Суккуленты",
+                text: "Маленькие и модные"
+
+            },
+            {
+                img: "images/cart3.png",
+                name: "Пальмы",
+                text: "Элегантный предмет декора"
+            }
+
+        ]
+
+        const container = document.querySelector(".homeplant");
+
+        plants.forEach((plant) => {
+            const plantDiv = document.createElement('div');
+            plantDiv.className = 'plant';
+            plantDiv.innerHTML = `
+                        <img src="${plant.img}" alt="${plant.name}">
+                        <h3 class="plant__name">${plant.name}</h3>
+                        <p class="plant__text">${plant.text}</p>
+                    
+                    `
+            container.appendChild(plantDiv);
+        });
+
+        //   ------------------ТУТ НОВЫЕ ИЗМЕНЕНИЯ КОД "JS" ДЛЯ МОДАЛЬНОГО ОКНА КОРЗИНЫ------------------
+
+        const openBtn = document.getElementById('openCartBtn');
+        const modal = document.getElementById('cartModal');
+        const closeSpan = document.getElementById('closeModal');
+        const closeBtn = document.getElementById('closeBtn');
+
+        // -----Открытие модального окна-----
+        openBtn.addEventListener('click', function () {
+            modal.classList.add('show');
+        });
+
+        // ----Закрытие модального окна------
+        closeSpan.addEventListener('click', function () {
+            modal.classList.remove('show');
+        });
+
+        closeBtn.addEventListener('click', function () {
+            modal.classList.remove('show');
+        });
+
+        // --Закрытие при клике вне окна----
+        modal.addEventListener('click', function (event) {
+            if (event.target === modal) {
+                modal.classList.remove('show');
+            }
+        });
+
+        // -----Закрытие по ESC-----
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                modal.classList.remove('show');
+            }
+        });
+
+        // ---конец вроде как----  :)
+    </script>
+
+    <!--БЛОК СОВЕТЫ ПО УХОДУ-->
+
+    <section class="adviceofplant">
+        <h2>Советы по уходу</h2>
+        <div class="adviceplant"></div>
+    </section>
+    <script>
+        const advices = [
+            {
+                img: "images/cardimg5.png",
+                name: "Фикусы",
+                text: "Фикус — теплолюбивое растение, от сквозняков может сбросить листву. Не стоит ставить горшок на холодный подоконник или пол."
+            },
+            {
+                img: "images/cardimg2.png",
+                name: "Суккулент микс D5 H8-10",
+                text: "В осенне-зимний период суккуленты поливают примерно 1 раз в 2 недели. Если температура достигает 13–15 градусов, то полив осуществляется 1 раз в месяц."
+            },
+            {
+                img: "images/cart3.png",
+                name: "Пальмы",
+                text: "Резкое изменение освещения может вызвать стресс у растения, поэтому рекомендуется постепенно адаптировать пальму к новым условиям."
+            }
+        ];
+        const container1 = document.querySelector('.adviceplant');
+
+        advices.forEach((advice) => {
+            const adviceDiv = document.createElement('div');
+            adviceDiv.className = 'advice';
+            adviceDiv.innerHTML = `
+                    <img src="${advice.img}" alt="${advice.name}">
+                    <h3 class="advice__name">${advice.name}</h3>
+                    <p class="advice__text">${advice.text}</p>
+                `;
+            container1.appendChild(adviceDiv);
+        });
+    </script>
+    <!-- ------------ПОДВАЛ------------ -->
+    <footer center>
+        <div class="footer">
+            <div class="image">
+                <img src="images/PlaintSPb.com.svg" alt="footer_logo">
+            </div>
+            <div class="menu">
+                <h4 class="footer__menu">Меню</h4>
+                <ul class="footer__links">
+                    <li class="footer__links_menu"><a class="footer__links_menu" href="mali.html">Главная</a></li>
+                    <li class="footer__links_menu"><a class="footer__links_menu" href="index.html">Каталог</a></li>
+                    <li class="footer__links_menu"><a class="footer__links_menu" href="#">О нас</a></li>
+                </ul>
+            </div>
+            <div class="contact">
+                <div class="contact__menu">
+                    <h4 class="footer__contact">Контакты</h4>
+                    <a href="#" class="footer__bond">+7 908 800 80 80</a>
+                    <a href="#" class="footer__bond">help@plant.com</a>
+                </div>
+                <div class="contact__icons">
+                    <a href="#"><img src="images/vk.svg" alt="vk"></a>
+                    <a href="#"><img src="images/telegram.svg" alt="telegram"></a>
+                    <a href="#"><img src="images/dzen.svg" alt="dzen"></a>
+                </div>
+            </div>
+            <div class="footer__form">
+                <form class="form" action="#">
+                    <p class="form__text">Получайте наши новости и обновления</p>
+                    <input type="text" class="form__input" placeholder="Ваш e-mail" type="email">
+                    <button id="mybtn" class="btn">Подписаться</button>
+                </form>
+            </div>
+            <!--клик по кнопке подписаться-->
+            <script>
+                const mybtn = document.getElementById('mybtn');
+
+                mybtn.addEventListener('click', function () {
+                    alert('Вы подписались!')
+                });
+            </script>
+        </div>
+    </footer>
+
+    <script>
+        // ========== КОРЗИНА ДЛЯ ГЛАВНОЙ СТРАНИЦЫ ==========
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        // Инициализация при загрузке
+        document.addEventListener('DOMContentLoaded', function () {
+            updateCartDisplay();
+            setupCartModal();
+        });
+
+        // Настройка модального окна корзины
+        function setupCartModal() {
+            const openBtn = document.getElementById('openCartBtn');
+            const modal = document.getElementById('cartModal');
+            const closeSpan = document.getElementById('closeModal');
+            const closeBtn = document.getElementById('closeBtn');
+
+            if (openBtn && modal) {
+                openBtn.addEventListener('click', function () {
+                    modal.classList.add('show');
+                    updateCartModal(); // Обновляем при открытии
+                });
+            }
+
+            if (closeSpan) {
+                closeSpan.addEventListener('click', function () {
+                    modal.classList.remove('show');
+                });
+            }
+
+            if (closeBtn) {
+                closeBtn.addEventListener('click', function () {
+                    modal.classList.remove('show');
+                });
+            }
+
+            if (modal) {
+                modal.addEventListener('click', function (event) {
+                    if (event.target === modal) {
+                        modal.classList.remove('show');
+                    }
+                });
+            }
+        }
+
+        // Обновление всего отображения корзины
+        function updateCartDisplay() {
+            updateCartCounter();
+        }
+
+        // Обновление счетчика
+        function updateCartCounter() {
+            const cartCountElement = document.querySelector('.cart-count');
+            if (cartCountElement) {
+                const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                cartCountElement.textContent = totalItems;
+            }
+        }
+
+        // Обновление модального окна
+        function updateCartModal() {
+            const cartItemsElement = document.getElementById('cartItems');
+            const totalAmountElement = document.getElementById('totalAmount');
+            const cartTotalElement = document.querySelector('.cart-total');
+            const checkoutBtn = document.querySelector('.checkout-btn');
+            const clearCartBtn = document.querySelector('.clear-cart-btn');
+
+            if (!cartItemsElement) return;
+
+            if (cart.length === 0) {
+                cartItemsElement.innerHTML = '<div class="cart-empty">Корзина пуста</div>';
+                if (cartTotalElement) cartTotalElement.style.display = 'none';
+                if (checkoutBtn) checkoutBtn.style.display = 'none';
+                if (clearCartBtn) clearCartBtn.style.display = 'none';
+            } else {
+                cartItemsElement.innerHTML = cart.map(item => `
+            <div class="cart-item">
+                <div class="item-info">
+                    <div class="item-name">${item.title}</div>
+                    <div class="item-price">${item.price} ₽/шт</div>
+                </div>
+                <div class="item-quantity">
+                    <button class="quantity-btn" onclick="updateQuantity('${item.id}', -1)">-</button>
+                    <span>${item.quantity}</span>
+                    <button class="quantity-btn" onclick="updateQuantity('${item.id}', 1)">+</button>
+                </div>
+                <div class="item-total">${item.price * item.quantity} ₽</div>
+                <button class="remove-btn" onclick="removeFromCart('${item.id}')">Удалить</button>
+            </div>
+        `).join('');
+
+                // Обновляем общую сумму
+                const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                if (totalAmountElement) {
+                    totalAmountElement.textContent = totalAmount;
+                }
+
+                if (cartTotalElement) cartTotalElement.style.display = 'block';
+                if (checkoutBtn) checkoutBtn.style.display = 'inline-block';
+                if (clearCartBtn) clearCartBtn.style.display = 'inline-block';
+            }
+        }
+
+        // Удаление из корзины
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartDisplay();
+            updateCartModal(); // Обновляем модальное окно если открыто
+            showNotification('Товар удален из корзины');
+        }
+
+        // Изменение количества
+        function updateQuantity(id, change) {
+            const item = cart.find(item => item.id === id);
+            if (item) {
+                item.quantity += change;
+
+                if (item.quantity <= 0) {
+                    removeFromCart(id);
+                } else {
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    updateCartDisplay();
+                    updateCartModal(); // Обновляем модальное окно если открыто
+                }
+            }
+        }
+
+        // Уведомления
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: #4CAF50;
+        color: white;
+        padding: 15px 20px;
+        border-radius: 5px;
+        z-index: 1000;
+    `;
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    document.body.removeChild(notification);
+                }
+            }, 2000);
+        }
+
+        // Очистка корзины
+        function clearCart() {
+            if (confirm('Очистить всю корзину?')) {
+                cart = [];
+                localStorage.setItem('cart', JSON.stringify(cart));
+                updateCartDisplay();
+                updateCartModal();
+                showNotification('Корзина очищена');
+            }
+        }
+
+        // Оформление заказа
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Корзина пуста!');
+                return;
+            }
+
+            const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            alert(`Заказ оформлен! Сумма заказа: ${totalAmount} ₽\nСпасибо за покупку!`);
+
+            cart = [];
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartDisplay();
+            updateCartModal();
+
+            const modal = document.getElementById('cartModal');
+            if (modal) {
+                modal.classList.remove('show');
+            }
+        }
+
+        // Сделаем функции глобальными
+        window.removeFromCart = removeFromCart;
+        window.updateQuantity = updateQuantity;
+        window.checkout = checkout;
+        window.clearCart = clearCart;
+    </script>
+
+    <script>
+        // Бургер-меню
+        const burgerBtn = document.getElementById('burgerBtn');
+        const dropdownMenu = document.getElementById('dropdownMenu');
+
+        if (burgerBtn && dropdownMenu) {
+            // Открытие/закрытие меню
+            burgerBtn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                this.classList.toggle('active');
+                dropdownMenu.classList.toggle('active');
+            });
+
+            // Закрытие меню при клике вне его
+            document.addEventListener('click', function (e) {
+                if (!burgerBtn.contains(e.target) && !dropdownMenu.contains(e.target)) {
+                    closeMenu();
+                }
+            });
+
+            // Закрытие меню при нажатии Escape
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    closeMenu();
+                }
+            });
+
+            // Закрытие меню при клике на ссылку
+            const mobileLinks = document.querySelectorAll('.mobile-nav a');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', closeMenu);
+            });
+
+            function closeMenu() {
+                burgerBtn.classList.remove('active');
+                dropdownMenu.classList.remove('active');
+            }
+        }
+    </script>
+
+
+
+</body>
+
+</html>

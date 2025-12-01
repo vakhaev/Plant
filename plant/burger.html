@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Бургер с простым выпадающим списком</title>
+<style>
+  :root{--bg:#fff;--accent:#111;--muted:#6b7280;--shadow:0 8px 24px rgba(10,20,40,.12)}
+  *{box-sizing:border-box}
+  body{font-family:Inter,Arial,sans-serif;margin:24px;background:var(--bg);color:var(--accent)}
+
+  .wrap{position:relative;display:inline-block}
+  .burger {
+    display:inline-flex;align-items:center;justify-content:center;
+    width:44px;height:40px;border-radius:8px;border:1px solid #e6e7eb;background:transparent;
+    cursor:pointer;padding:6px;
+  }
+  .burger:focus{outline:3px solid rgba(6,95,255,.12)}
+  .box{position:relative;width:22px;height:14px}
+  .line{position:absolute;left:0;right:0;height:2px;background:var(--accent);border-radius:2px;transition:transform .22s,opacity .18s,top .22s}
+  .l1{top:0}.l2{top:6px}.l3{top:12px}
+  .burger[aria-expanded="true"] .l1{transform:translateY(6px) rotate(45deg)}
+  .burger[aria-expanded="true"] .l2{opacity:0}
+  .burger[aria-expanded="true"] .l3{transform:translateY(-6px) rotate(-45deg)}
+
+  .dropdown {
+    position:absolute;right:0;margin-top:8px;min-width:200px;background:var(--bg);border-radius:10px;
+    box-shadow:var(--shadow);overflow:hidden;border:1px solid #eef0f6;
+    transform-origin:top right;opacity:0;transform:translateY(-6px) scale(.98);
+    pointer-events:none;transition:opacity .16s ease,transform .16s ease;
+    z-index:100;
+  }
+  .dropdown.open{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+
+  .menu{list-style:none;margin:0;padding:8px;display:flex;flex-direction:column;gap:6px}
+  .menu a, .menu button.menu-item {
+    display:block;text-decoration:none;color:var(--accent);
+    padding:10px 12px;border-radius:8px;background:transparent;border:0;text-align:left;
+    cursor:pointer;
+  }
+  .menu a:hover, .menu button.menu-item:hover,
+  .menu a:focus, .menu button.menu-item:focus { background:#f7f8fb; outline:none }
+
+  .muted{color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+
+<header style="display:flex;align-items:center;gap:12px">
+  <div class="wrap">
+    <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Открыть меню">
+      <span class="box">
+        <span class="line l1"></span>
+        <span class="line l2"></span>
+        <span class="line l3"></span>
+      </span>
+    </button>
+
+    <div id="menu" class="dropdown" role="menu" aria-hidden="true">
+      <ul class="menu">
+        <li><a href="#home" role="menuitem" tabindex="-1">Главная</a></li>
+        <li><a href="#about" role="menuitem" tabindex="-1">О нас</a></li>
+        <li><a href="#services" role="menuitem" tabindex="-1">Услуги</a></li>
+        <li><a href="#contact" role="menuitem" tabindex="-1">Контакты</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<script>
+(function(){
+  const burger = document.querySelector('.burger');
+  const menu = document.getElementById('menu');
+  const items = Array.from(menu.querySelectorAll('[role="menuitem"]'));
+
+  function openMenu() {
+    burger.setAttribute('aria-expanded','true');
+    menu.classList.add('open');
+    menu.setAttribute('aria-hidden','false');
+    // enable keyboard focus for items and focus first
+    items.forEach(i => i.setAttribute('tabindex','0'));
+    if(items[0]) items[0].focus();
+    document.addEventListener('click', onDocClick);
+    document.addEventListener('keydown', onKeyDown);
+  }
+
+  function closeMenu() {
+    burger.setAttribute('aria-expanded','false');
+    menu.classList.remove('open');
+    menu.setAttribute('aria-hidden','true');
+    items.forEach(i => i.setAttribute('tabindex','-1'));
+    document.removeEventListener('click', onDocClick);
+    document.removeEventListener('keydown', onKeyDown);
+    burger.focus();
+  }
+
+  burger.addEventListener('click', (e) => {
+    const isOpen = burger.getAttribute('aria-expanded') === 'true';
+    isOpen ? closeMenu() : openMenu();
+    e.stopPropagation();
+  });
+
+  function onDocClick(e) {
+    if (!menu.contains(e.target) && e.target !== burger) closeMenu();
+  }
+
+  function onKeyDown(e) {
+    if (e.key === 'Escape') {
+      closeMenu();
+      return;
+    }
+    // Простая навигация стрелками внутри меню
+    const active = document.activeElement;
+    const idx = items.indexOf(active);
+    if (e.key === 'ArrowDown') {
+      const next = (idx === -1 || idx === items.length - 1) ? 0 : idx + 1;
+      items[next].focus();
+      e.preventDefault();
+    } else if (e.key === 'ArrowUp') {
+      const prev = (idx <= 0) ? items.length - 1 : idx - 1;
+      items[prev].focus();
+      e.preventDefault();
+    } else if (e.key === 'Tab') {
+      // При табуляции из меню — закрываем (обычно ожидаемо)
+      if (menu.classList.contains('open')) {
+        closeMenu();
+      }
+    }
+  }
+
+  // Закрытие при клике по ссылке
+  items.forEach(i => i.addEventListener('click', () => closeMenu()));
+
+  // Инициализация: скрыть из фокусировки
+  items.forEach(i => i.setAttribute('tabindex','-1'));
+})();
+</script>
+
+</body>
+</html>

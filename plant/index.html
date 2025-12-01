@@ -1,0 +1,505 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="mali.css">
+    <title>Plant-2</title>
+
+    <link rel="icon" type="image/svg+xml" href="images/icon-1.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/icon-1.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/icon-1.png">
+    <link rel="shortcut icon" href="images/icon-1.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/icon-1.png">
+    <link rel="stylesheet" href="mali.css">
+    <link rel="stylesheet" href="style.css">
+    <meta name="theme-color" content="#ffffff">
+
+</head>
+
+<body>
+    <header class="header">
+        <div class="header__top">
+            <div class="header__image">
+                <img class="header__image" src="images/PlaintSPb.com.svg" alt="logo">
+            </div>
+
+            <!-- Десктопная навигация -->
+            <div class="header__nav">
+                <a class="header__links" href="index.html">Каталог</a>
+                <a class="header__links" href="mali.html">Главная</a>
+                <a class="header__links" href="#">Акции</a>
+                <a class="header__links" href="#">Личный кабинет</a>
+            </div>
+
+            <!-- Контейнер для бургера и корзины -->
+            <div class="header__actions">
+                <!-- Бургер-меню -->
+                <div class="burger-container">
+                    <div class="burger-menu">
+                        <button class="burger-btn" id="burgerBtn">
+                            <span class="burger-line"></span>
+                            <span class="burger-line"></span>
+                            <span class="burger-line"></span>
+                        </button>
+
+                        <div class="dropdown-menu" id="dropdownMenu">
+                            <nav class="mobile-nav">
+                                <ul>
+                                    <li><a href="index.html">Каталог</a></li>
+                                    <li><a href="mali.html">Главная</a></li>
+                                    <li><a href="#">Акции</a></li>
+                                    <li><a href="#">Личный кабинет</a></li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Корзина -->
+                <button id="openCartBtn" class="cart-btn">
+                    <img src="images/корзина.jpg" alt="Корзина" class="img1">
+                    <span class="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- МОДАЛЬНОЕ ОКНО КОРЗИНЫ -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeModal">&times;</span>
+            <h2>Ваша корзина</h2>
+
+            <div id="cartItems">
+                <div class="cart-empty">Корзина пуста</div>
+            </div>
+
+            <div class="cart-total" style="display: none;">
+                Итого: <span id="totalAmount">0</span> ₽
+            </div>
+
+            <div class="cart-actions">
+                <button id="closeBtn">Закрыть</button>
+                <button onclick="clearCart()" class="clear-cart-btn"
+                    style="display: none; background: #8e0909; color: white; border: none; padding: 10px 15px; border-radius: 4px; cursor: pointer;">Очистить
+                    корзину</button>
+                <button onclick="checkout()" class="checkout-btn"
+                    style="display: none; background: #007a1f; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer;">Оформить
+                    заказ</button>
+            </div>
+        </div>
+    </div>
+
+    <section class="content">
+        <h2 class="catalog__heading">Каталог товаров</h2>
+        <div class="cards">
+            <div class="card">
+                <img src="images/cardimg1.png" alt="image">
+                <p class="cardTitle">Замиокулькас замифолия</p>
+                <p class="cardPrice">995 р/шт</p>
+                <button class="cardButton" data-product-id="0" data-product-title="Замиокулькас замифолия"
+                    data-product-price="995" data-product-image="images/cardimg1.png">Добавить в корзину</button>
+            </div>
+            <div class="card">
+                <img src="images/cardimg2.png" alt="image">
+                <p class="cardTitle">Суккулент микс D5 H8-10</p>
+                <p class="cardPrice">880 р/шт</p>
+                <button class="cardButton" data-product-id="1" data-product-title="Суккулент микс D5 H8-10"
+                    data-product-price="880" data-product-image="images/cardimg2.png">Добавить в корзину</button>
+            </div>
+            <div class="card">
+                <img src="images/cardimg3.png" alt="image">
+                <p class="cardTitle">Хамедорея Элеганс</p>
+                <p class="cardPrice">1190 р/шт</p>
+                <button class="cardButton" data-product-id="2" data-product-title="Хамедорея Элеганс"
+                    data-product-price="1190" data-product-image="images/cardimg3.png">Добавить в корзину</button>
+            </div>
+            <div class="card">
+                <img src="images/cardimg4.png" alt="image">
+                <p class="cardTitle">Фикус Бенж Наташа</p>
+                <p class="cardPrice">1490 р/шт</p>
+                <button class="cardButton" data-product-id="3" data-product-title="Фикус Бенж Наташа"
+                    data-product-price="1490" data-product-image="images/cardimg4.png">Добавить в корзину</button>
+            </div>
+            <div class="card">
+                <img src="images/cardimg5.png" alt="image">
+                <p class="cardTitle">Фикус Эластика</p>
+                <p class="cardPrice">1090 р/шт</p>
+                <button class="cardButton" data-product-id="4" data-product-title="Фикус Эластика"
+                    data-product-price="1090" data-product-image="images/cardimg5.png">Добавить в корзину</button>
+            </div>
+            <div class="card">
+                <img src="images/cardimg6.png" alt="image">
+                <p class="cardTitle">Хедера Хеликс микс</p>
+                <p class="cardPrice">955 р/шт</p>
+                <button class="cardButton" data-product-id="5" data-product-title="Хедера Хеликс микс"
+                    data-product-price="955" data-product-image="images/cardimg6.png">Добавить в корзину</button>
+            </div>
+            <div class="card">
+                <img src="images/cardimg7.png" alt="image">
+                <p class="cardTitle">Антуриум Андрэ</p>
+                <p class="cardPrice">860 р/шт</p>
+                <button class="cardButton" data-product-id="6" data-product-title="Антуриум Андрэ"
+                    data-product-price="860" data-product-image="images/cardimg7.png">Добавить в корзину</button>
+            </div>
+            <div class="card">
+                <img src="images/cardimg8.png" alt="image">
+                <p class="cardTitle">Диффенбахия</p>
+                <p class="cardPrice cardPriceSpec">1200 р/шт</p>
+                <button class="cardButton" data-product-id="7" data-product-title="Диффенбахия"
+                    data-product-price="1200" data-product-image="images/cardimg8.png">Добавить в корзину</button>
+            </div>
+        </div>
+    </section>
+
+    <footer center>
+        <div class="footer">
+            <div class="image">
+                <img src="images/PlaintSPb.com.svg" alt="footer_logo">
+            </div>
+            <div class="menu">
+                <h4 class="footer__menu">Меню</h4>
+                <ul class="footer__links">
+                    <li class="footer__links_menu"><a class="footer__links_menu" href="mali.html">Главная</a></li>
+                    <li class="footer__links_menu"><a class="footer__links_menu" href="index.html">Каталог</a></li>
+                    <li class="footer__links_menu"><a class="footer__links_menu" href="#">О нас</a></li>
+                </ul>
+            </div>
+            <div class="contact">
+                <div class="contact__menu">
+                    <h4 class="footer__contact">Контакты</h4>
+                    <a href="#" class="footer__bond">+7 908 800 80 80</a>
+                    <a href="#" class="footer__bond">help@plant.com</a>
+                </div>
+                <div class="contact__icons">
+                    <a href="#"><img src="images/vk.svg" alt="vk"></a>
+                    <a href="#"><img src="images/telegram.svg" alt="telegram"></a>
+                    <a href="#"><img src="images/dzen.svg" alt="dzen"></a>
+                </div>
+            </div>
+            <div class="footer__form">
+                <form class="form" action="#">
+                    <p class="form__text">Получайте наши новости и обновления</p>
+                    <input type="text" class="form__input" placeholder="Ваш e-mail" type="email">
+                    <button id="mybtn" class="btn">Подписаться</button>
+                </form>
+            </div>
+            <!--клик по кнопке подписаться-->
+            <script>
+                const mybtn = document.getElementById('mybtn');
+
+                mybtn.addEventListener('click', function () {
+                    alert('Вы подписались!')
+                });
+            </script>
+        </div>
+    </footer>
+
+    <!-- JavaScript для бургер-меню -->
+    <script>
+        // Бургер-меню
+        const burgerBtn = document.getElementById('burgerBtn');
+        const dropdownMenu = document.getElementById('dropdownMenu');
+
+        if (burgerBtn && dropdownMenu) {
+            // Открытие/закрытие меню
+            burgerBtn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                this.classList.toggle('active');
+                dropdownMenu.classList.toggle('active');
+            });
+
+            // Закрытие меню при клике вне его
+            document.addEventListener('click', function (e) {
+                if (!burgerBtn.contains(e.target) && !dropdownMenu.contains(e.target)) {
+                    closeMenu();
+                }
+            });
+
+            // Закрытие меню при нажатии Escape
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    closeMenu();
+                }
+            });
+
+            // Закрытие меню при клике на ссылку
+            const mobileLinks = document.querySelectorAll('.mobile-nav a');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', closeMenu);
+            });
+
+            function closeMenu() {
+                burgerBtn.classList.remove('active');
+                dropdownMenu.classList.remove('active');
+            }
+        }
+    </script>
+
+    <script>
+        // Глобальная корзина
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        // Инициализация при загрузке
+        document.addEventListener('DOMContentLoaded', function () {
+            updateCartDisplay();
+            setupEventListeners();
+            markAddedProducts();
+        });
+
+        // Настройка обработчиков событий
+        function setupEventListeners() {
+            // Кнопки добавления в корзину
+            document.querySelectorAll('.cardButton').forEach(button => {
+                button.addEventListener('click', function () {
+                    const productId = this.getAttribute('data-product-id');
+                    const productTitle = this.getAttribute('data-product-title');
+                    const productPrice = parseInt(this.getAttribute('data-product-price'));
+                    const productImage = this.getAttribute('data-product-image');
+
+                    addToCart(productId, productTitle, productPrice, productImage, this);
+                });
+            });
+
+            // Модальное окно корзины
+            const openBtn = document.getElementById('openCartBtn');
+            const modal = document.getElementById('cartModal');
+            const closeSpan = document.getElementById('closeModal');
+            const closeBtn = document.getElementById('closeBtn');
+
+            if (openBtn && modal) {
+                openBtn.addEventListener('click', function () {
+                    modal.classList.add('show');
+                });
+            }
+
+            if (closeSpan) {
+                closeSpan.addEventListener('click', function () {
+                    modal.classList.remove('show');
+                });
+            }
+
+            if (closeBtn) {
+                closeBtn.addEventListener('click', function () {
+                    modal.classList.remove('show');
+                });
+            }
+
+            if (modal) {
+                modal.addEventListener('click', function (event) {
+                    if (event.target === modal) {
+                        modal.classList.remove('show');
+                    }
+                });
+            }
+
+            // Закрытие по ESC
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') {
+                    modal.classList.remove('show');
+                }
+            });
+        }
+
+        // Добавление в корзину
+        function addToCart(id, title, price, image, button) {
+            // Проверяем, есть ли товар уже в корзине
+            const existingItem = cart.find(item => item.id === id);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: id,
+                    title: title,
+                    price: price,
+                    image: image,
+                    quantity: 1
+                });
+            }
+
+            // Сохраняем корзину
+            localStorage.setItem('cart', JSON.stringify(cart));
+
+            // Обновляем отображение
+            updateCartDisplay();
+
+            // Меняем кнопку
+            if (button) {
+                button.textContent = 'Добавлено в корзину';
+                button.style.backgroundColor = 'grey';
+                button.style.color = 'white';
+                button.disabled = true;
+            }
+
+            // Показываем уведомление
+            showNotification('Товар добавлен в корзину!');
+        }
+
+        // Обновление всего отображения корзины
+        function updateCartDisplay() {
+            updateCartCounter();
+            updateCartModal();
+        }
+
+        // Обновление счетчика
+        function updateCartCounter() {
+            const cartCountElement = document.querySelector('.cart-count');
+            if (cartCountElement) {
+                const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                cartCountElement.textContent = totalItems;
+            }
+        }
+
+        // Обновление модального окна
+        function updateCartModal() {
+            const cartItemsElement = document.getElementById('cartItems');
+            const totalAmountElement = document.getElementById('totalAmount');
+            const cartTotalElement = document.querySelector('.cart-total');
+            const checkoutBtn = document.querySelector('.checkout-btn');
+            const clearCartBtn = document.querySelector('.clear-cart-btn');
+
+            if (!cartItemsElement) return;
+
+            if (cart.length === 0) {
+                cartItemsElement.innerHTML = '<div class="cart-empty">Корзина пуста</div>';
+                if (cartTotalElement) cartTotalElement.style.display = 'none';
+                if (checkoutBtn) checkoutBtn.style.display = 'none';
+                if (clearCartBtn) clearCartBtn.style.display = 'none';
+            } else {
+                cartItemsElement.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <div class="item-info">
+                            <div class="item-name">${item.title}</div>
+                            <div class="item-price">${item.price} ₽/шт</div>
+                        </div>
+                        <div class="item-quantity">
+                            <button class="quantity-btn" onclick="updateQuantity('${item.id}', -1)">-</button>
+                            <span>${item.quantity}</span>
+                            <button class="quantity-btn" onclick="updateQuantity('${item.id}', 1)">+</button>
+                        </div>
+                        <div class="item-total">${item.price * item.quantity} ₽</div>
+                        <button class="remove-btn" onclick="removeFromCart('${item.id}')">Удалить</button>
+                    </div>
+                `).join('');
+
+                // Обновляем общую сумму
+                const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                if (totalAmountElement) {
+                    totalAmountElement.textContent = totalAmount;
+                }
+
+                if (cartTotalElement) cartTotalElement.style.display = 'block';
+                if (checkoutBtn) checkoutBtn.style.display = 'inline-block';
+                if (clearCartBtn) clearCartBtn.style.display = 'inline-block';
+            }
+        }
+
+        // Удаление из корзины
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartDisplay();
+            markAddedProducts(); // Обновляем кнопки в каталоге
+            showNotification('Товар удален из корзины');
+        }
+
+        // Изменение количества
+        function updateQuantity(id, change) {
+            const item = cart.find(item => item.id === id);
+            if (item) {
+                item.quantity += change;
+
+                if (item.quantity <= 0) {
+                    removeFromCart(id);
+                } else {
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    updateCartDisplay();
+                }
+            }
+        }
+
+        // Отметка уже добавленных товаров
+        function markAddedProducts() {
+            const buttons = document.querySelectorAll('.cardButton');
+            buttons.forEach(button => {
+                const productId = button.getAttribute('data-product-id');
+                const inCart = cart.find(item => item.id === productId);
+
+                if (inCart) {
+                    button.textContent = 'Добавлено в корзину';
+                    button.style.backgroundColor = 'grey';
+                    button.style.color = 'white';
+                    button.disabled = true;
+                } else {
+                    button.textContent = 'Добавить в корзину';
+                    button.style.backgroundColor = 'rgba(43, 115, 43, 0.579)';
+                    button.style.color = 'black';
+                    button.disabled = false;
+                }
+            });
+        }
+
+        // Уведомления
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #4CAF50;
+                color: white;
+                padding: 15px 20px;
+                border-radius: 5px;
+                z-index: 1000;
+            `;
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    document.body.removeChild(notification);
+                }
+            }, 2000);
+        }
+
+        // Очистка корзины
+        function clearCart() {
+            if (confirm('Очистить всю корзину?')) {
+                cart = [];
+                localStorage.setItem('cart', JSON.stringify(cart));
+                updateCartDisplay();
+                markAddedProducts();
+                showNotification('Корзина очищена');
+            }
+        }
+
+        // Оформление заказа
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Корзина пуста!');
+                return;
+            }
+
+            const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            alert(`Заказ оформлен! Сумма заказа: ${totalAmount} ₽\nСпасибо за покупку!`);
+
+            cart = [];
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartDisplay();
+            markAddedProducts();
+
+            const modal = document.getElementById('cartModal');
+            if (modal) {
+                modal.classList.remove('show');
+            }
+        }
+
+        // Сделаем функции глобальными
+        window.removeFromCart = removeFromCart;
+        window.updateQuantity = updateQuantity;
+        window.checkout = checkout;
+        window.clearCart = clearCart;
+
+    </script>
+</body>
